@@ -14,7 +14,8 @@ Active Directory, firewall, IDS, application and database telemetry.
 - Synthetic JSONL events, a CLI runner and a Streamlit dashboard.
 - Unit tests for core correlation behavior.
 - Schema validation for events and rules, strict ordered-stage handling and analyst triage fields.
-- SOC dashboard with severity/status filters, search, charts, evidence review and JSON export.
+- SOC dashboard with horizontal page navigation, persisted metrics, bounded
+  event/alert search, evidence review, triage history, and JSON/CSV exports.
 - Scenario lab page with positive, negative, exact-window boundary and schema-validation checks for all rules.
 - Ruff/mypy/pytest configuration and GitHub Actions quality checks.
 - Example Wazuh, Sysmon, Suricata and ModSecurity integration notes/configuration.
@@ -35,6 +36,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+Copy `.env.example` or set the `SOC_*` environment variables to select the
+database/rule paths. The default configuration keeps external enrichment off
+and runs the synthetic lab in offline mode.
+Leave `SOC_DATABASE_URL` empty for the local SQLite repository. Deployments that
+install the SQLAlchemy dependencies can set it to a PostgreSQL-compatible URL;
+the application then uses the same repository contract through
+`database/sqlalchemy_repository.py`.
+
 The dashboard loads the included sample events by default. You can upload JSONL
 events, filter alerts by severity and download generated alerts as JSON. The
 original CLI remains available:
@@ -43,6 +52,28 @@ original CLI remains available:
 python -m correlation_engine.cli --rules-dir rules --events samples/events.jsonl
 python -m unittest discover -s tests -v
 ```
+
+The platform also persists normalized replay events, alerts, assets, and
+incident workflow data in `data/soc.db` by default. Initialize or inspect it
+through the extended CLI:
+
+```bash
+python -m correlation_engine.cli initialize-db --database data/soc.db
+python -m correlation_engine.cli import-events --events samples/events.jsonl
+python -m correlation_engine.cli run --rules-dir rules --events samples/events.jsonl
+python -m correlation_engine.cli list-alerts
+python -m correlation_engine.cli export-alerts --output exports/alerts.json
+python -m correlation_engine.cli validate-rules
+python -m correlation_engine.cli scenario
+```
+
+The SQLite repository is additive and idempotent: existing records are not
+silently recreated or deleted. External threat-intelligence lookups are not
+enabled by default, and private IP addresses are blocked by local policy.
+
+The dashboard stores authored detection-rule revisions in SQLite without
+rewriting the canonical `rules/` files. Evidence exports include SHA-256
+integrity metadata, and incident reports are available as JSON, CSV, and PDF.
 
 The CLI prints one JSON alert per line. Neither interface blocks hosts, disables accounts,
 or take other containment actions.

@@ -7,7 +7,13 @@ name = "soc-correlation-engine"
 version = "0.2.0"
 description = "Transparent, JSON-defined SOC event correlation engine"
 requires-python = ">=3.10"
-dependencies = ["streamlit>=1.57"]
+dependencies = [
+    "streamlit>=1.57",
+    "SQLAlchemy>=2.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "PyYAML>=6.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
