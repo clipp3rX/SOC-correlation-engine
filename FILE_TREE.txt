@@ -1,0 +1,43 @@
+SOC-Correlation-Engine/
+├── configs/
+│   ├── modsecurity/
+│   │   └── README.md
+│   ├── suricata/
+│   │   └── README.md
+│   ├── sysmon/
+│   │   └── README.md
+│   └── wazuh/
+│       └── README.md
+├── correlation_engine/
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── cli.py
+│   ├── engine.py
+│   └── loader.py
+├── docs/
+│   ├── EVENT_SCHEMA.md
+│   ├── PROJECT_STRUCTURE.md
+│   ├── ROADMAP.md
+│   └── RULE_CATALOG.md
+├── rules/
+│   ├── CE-01-multiple-waf-attack-signatures-from-one-source-ip.json
+│   ├── CE-02-waf-allowed-attack-followed-by-suspicious-application-activity.json
+│   ├── CE-03-sql-injection-followed-by-suspicious-database-activity.json
+│   ├── CE-04-multiple-failed-logins-followed-by-successful-authentication.json
+│   ├── CE-05-suspicious-powershell-followed-by-outbound-communication.json
+│   ├── CE-06-privileged-group-modification-followed-by-suspicious-authentication.json
+│   ├── CE-07-port-scanning-followed-by-suspicious-service-connection.json
+│   ├── CE-08-ssh-brute-force-followed-by-successful-linux-authentication.json
+│   ├── CE-09-suspicious-file-upload-followed-by-web-shell-execution.json
+│   └── CE-10-suspicious-outbound-communication-followed-by-data-transfer.json
+├── samples/
+│   └── events.jsonl
+├── scripts/
+│   └── validate_rules.py
+├── tests/
+│   └── test_engine.py
+├── .gitignore
+├── docker-compose.yml
+├── Dockerfile
+├── README.md
+└── requirements.txt

@@ -1,0 +1,10 @@
+services:
+  correlation-engine:
+    build: .
+    command: ["--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./rules:/app/rules:ro
+      - ./samples:/app/samples:ro
+    restart: "no"
